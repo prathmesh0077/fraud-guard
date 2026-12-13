@@ -1,0 +1,20 @@
+{
+  "version": "v1",
+  "algorithm": "XGBoost",
+  "selected": "XGB 4",
+  "seed": 42,
+  "schema": "1",
+  "threshold": 0.1207986285651114,
+  "calibration": "identity",
+  "commit": "d1393be26692481e75381ddcd25a7a6fb4039675",
+  "trained": "2026-12-13T15:49:36.925310+00:00",
+  "dataset": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+  "split": "f2121761c843fc7f022878850222ccde165d6a43e9405337af5fe073d9af989b",
+  "packages": {
+    "xgboost-cpu": "3.1.3",
+    "scikit-learn": "1.7.2",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "shap": "0.50.0"
+  }
+}

@@ -1,0 +1,12 @@
+PaySim data, derived model and evaluation reports
+
+Edgar Lopez-Rojas, Synthetic Financial Datasets For Fraud Detection, version 2
+https://www.kaggle.com/datasets/ealaxi/paysim1
+Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Changes include feature selection, chronological partitioning, training,
+aggregation, visualization and explanation of predictions.
+
+Third-party dependencies retain their own licenses. No separate open-source
+license has been selected by the repository owner for the application code.

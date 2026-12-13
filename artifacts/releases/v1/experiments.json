@@ -1,0 +1,238 @@
+[
+  {
+    "name": "Prevalence",
+    "ap": 0.0006998575401096132
+  },
+  {
+    "name": "Logistic plain",
+    "ap": 0.004011513040859827,
+    "params": {
+      "class_weight": null
+    },
+    "us": 58.83920002816012
+  },
+  {
+    "name": "Logistic balanced",
+    "ap": 0.003714697894237296,
+    "params": {
+      "class_weight": "balanced"
+    },
+    "us": 65.45129999722121
+  },
+  {
+    "name": "XGB 1",
+    "ap": 0.18150204571231676,
+    "params": {
+      "max_depth": 7,
+      "eta": 0.1,
+      "subsample": 0.8,
+      "min_child_weight": 1,
+      "scale_pos_weight": 1,
+      "seed": 42,
+      "tree_method": "hist",
+      "objective": "binary:logistic",
+      "eval_metric": "aucpr",
+      "nthread": 2,
+      "rounds": 14
+    },
+    "us": 158.30611999263056
+  },
+  {
+    "name": "XGB 2",
+    "ap": 0.1811571698795727,
+    "params": {
+      "max_depth": 3,
+      "eta": 0.05,
+      "subsample": 1,
+      "min_child_weight": 5,
+      "scale_pos_weight": 1,
+      "seed": 42,
+      "tree_method": "hist",
+      "objective": "binary:logistic",
+      "eval_metric": "aucpr",
+      "nthread": 2,
+      "rounds": 37
+    },
+    "us": 169.84816000331193
+  },
+  {
+    "name": "XGB 3",
+    "ap": 0.18109680898090447,
+    "params": {
+      "max_depth": 3,
+      "eta": 0.05,
+      "subsample": 0.8,
+      "min_child_weight": 1,
+      "scale_pos_weight": 1,
+      "seed": 42,
+      "tree_method": "hist",
+      "objective": "binary:logistic",
+      "eval_metric": "aucpr",
+      "nthread": 2,
+      "rounds": 36
+    },
+    "us": 169.45081999438116
+  },
+  {
+    "name": "XGB 4",
+    "ap": 0.1814774433946143,
+    "params": {
+      "max_depth": 7,
+      "eta": 0.1,
+      "subsample": 1,
+      "min_child_weight": 5,
+      "scale_pos_weight": 1,
+      "seed": 42,
+      "tree_method": "hist",
+      "objective": "binary:logistic",
+      "eval_metric": "aucpr",
+      "nthread": 2,
+      "rounds": 18
+    },
+    "us": 156.99042000051122
+  },
+  {
+    "name": "XGB 5",
+    "ap": 0.18104607067300182,
+    "params": {
+      "max_depth": 5,
+      "eta": 0.05,
+      "subsample": 0.8,
+      "min_child_weight": 1,
+      "scale_pos_weight": 34.57679352974509,
+      "seed": 42,
+      "tree_method": "hist",
+      "objective": "binary:logistic",
+      "eval_metric": "aucpr",
+      "nthread": 2,
+      "rounds": 60
+    },
+    "us": 225.8748399981414
+  },
+  {
+    "name": "XGB 6",
+    "ap": 0.181034781140672,
+    "params": {
+      "max_depth": 3,
+      "eta": 0.1,
+      "subsample": 1,
+      "min_child_weight": 5,
+      "scale_pos_weight": 34.57679352974509,
+      "seed": 42,
+      "tree_method": "hist",
+      "objective": "binary:logistic",
+      "eval_metric": "aucpr",
+      "nthread": 2,
+      "rounds": 18
+    },
+    "us": 187.90476002322976
+  },
+  {
+    "name": "XGB 7",
+    "ap": 0.1810808259238436,
+    "params": {
+      "max_depth": 3,
+      "eta": 0.1,
+      "subsample": 0.8,
+      "min_child_weight": 1,
+      "scale_pos_weight": 34.57679352974509,
+      "seed": 42,
+      "tree_method": "hist",
+      "objective": "binary:logistic",
+      "eval_metric": "aucpr",
+      "nthread": 2,
+      "rounds": 20
+    },
+    "us": 160.7381199937663
+  },
+  {
+    "name": "XGB 8",
+    "ap": 0.1831512941536454,
+    "params": {
+      "max_depth": 7,
+      "eta": 0.1,
+      "subsample": 1,
+      "min_child_weight": 5,
+      "scale_pos_weight": 34.57679352974509,
+      "seed": 42,
+      "tree_method": "hist",
+      "objective": "binary:logistic",
+      "eval_metric": "aucpr",
+      "nthread": 2,
+      "rounds": 7
+    },
+    "us": 159.70575997926062
+  },
+  {
+    "name": "XGB 9",
+    "ap": 0.16773810808671719,
+    "params": {
+      "max_depth": 3,
+      "eta": 0.05,
+      "subsample": 1,
+      "min_child_weight": 5,
+      "scale_pos_weight": 1195.5546507986219,
+      "seed": 42,
+      "tree_method": "hist",
+      "objective": "binary:logistic",
+      "eval_metric": "aucpr",
+      "nthread": 2,
+      "rounds": 28
+    },
+    "us": 175.8587400036049
+  },
+  {
+    "name": "XGB 10",
+    "ap": 0.18154849543650287,
+    "params": {
+      "max_depth": 7,
+      "eta": 0.1,
+      "subsample": 0.8,
+      "min_child_weight": 5,
+      "scale_pos_weight": 1195.5546507986219,
+      "seed": 42,
+      "tree_method": "hist",
+      "objective": "binary:logistic",
+      "eval_metric": "aucpr",
+      "nthread": 2,
+      "rounds": 23
+    },
+    "us": 171.6740199844935
+  },
+  {
+    "name": "XGB 11",
+    "ap": 0.18316037822952658,
+    "params": {
+      "max_depth": 7,
+      "eta": 0.1,
+      "subsample": 1,
+      "min_child_weight": 5,
+      "scale_pos_weight": 1195.5546507986219,
+      "seed": 42,
+      "tree_method": "hist",
+      "objective": "binary:logistic",
+      "eval_metric": "aucpr",
+      "nthread": 2,
+      "rounds": 9
+    },
+    "us": 164.3134799815016
+  },
+  {
+    "name": "XGB 12",
+    "ap": 0.1815696539476829,
+    "params": {
+      "max_depth": 7,
+      "eta": 0.05,
+      "subsample": 0.8,
+      "min_child_weight": 5,
+      "scale_pos_weight": 1195.5546507986219,
+      "seed": 42,
+      "tree_method": "hist",
+      "objective": "binary:logistic",
+      "eval_metric": "aucpr",
+      "nthread": 2,
+      "rounds": 54
+    },
+    "us": 159.16693999315612
+  }
+]

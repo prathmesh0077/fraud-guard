@@ -1,0 +1,11 @@
+{
+  "version": "1",
+  "features": [
+    "log_amount",
+    "type_PAYMENT",
+    "type_TRANSFER",
+    "type_CASH_OUT",
+    "type_CASH_IN",
+    "type_DEBIT"
+  ]
+}

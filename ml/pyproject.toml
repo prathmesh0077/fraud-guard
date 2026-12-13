@@ -1,0 +1,5 @@
+[project]
+name="fraudguard-ml"
+version="1.0.0"
+requires-python=">=3.12,<3.13"
+dependencies=["xgboost-cpu==3.1.3","numpy==2.2.6","pandas>=2.2,<3","pyarrow","shap==0.50.0","scikit-learn==1.7.2","matplotlib","pytest","ruff","jupyterlab"]

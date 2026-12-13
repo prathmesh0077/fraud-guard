@@ -1,0 +1,9 @@
+{
+  "sample": 3000,
+  "seed": 42,
+  "units": "raw margin",
+  "importance": {
+    "Amount": 0.2864238917827606,
+    "Transaction type": 1.071304202079773
+  }
+}

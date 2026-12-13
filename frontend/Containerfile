@@ -1,0 +1,10 @@
+FROM docker.io/library/node:22-bookworm-slim AS dev
+WORKDIR /web
+COPY frontend/package*.json ./
+RUN npm ci --no-audit
+COPY frontend/ .
+CMD ["npm","run","dev","--","--host","0.0.0.0"]
+FROM dev AS browser
+RUN npx playwright install --with-deps chromium --only-shell
+FROM dev AS build
+RUN npm run build

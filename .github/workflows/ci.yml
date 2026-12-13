@@ -1,0 +1,21 @@
+name: Podman verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y podman
+      - run: ./fg setup
+      - run: ./fg up
+      - run: ./fg lint
+      - run: ./fg test
+      - run: ./fg build
+      - run: ./fg test-e2e
+      - run: ./fg access
+      - run: ./fg smoke
+      - if: always()
+        run: ./fg down

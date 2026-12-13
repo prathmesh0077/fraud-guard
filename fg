@@ -1,0 +1,83 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+mkdir -p data/{raw,processed,manifests} reports/figures artifacts/releases docs/screenshots
+ml(){
+  podman run --rm --memory 6g -e GIT_COMMIT="$(git rev-parse HEAD)" \
+  -v "$PWD/data/raw:/project/data/raw:ro,z" -v "$PWD/data/processed:/project/data/processed:z" \
+  -v "$PWD/data/manifests:/project/data/manifests:z" -v "$PWD/reports:/project/reports:z" \
+  -v "$PWD/artifacts:/project/artifacts:z" -v "$PWD/ml:/project/ml:z" -v "$PWD/packages:/project/packages:z" \
+  localhost/fg-ml "$@"
+}
+envfile=.env.example
+if test -f .env; then envfile=.env; fi
+net=fraudguard-net
+api=(podman run --rm --network "$net" --env-file "$envfile")
+web(){ podman run --rm -e VITE_APP_URL --memory 2g -v "$PWD/frontend:/web:z" -v fg-deps:/web/node_modules -v "$PWD/docs/screenshots:/shots:z" --network "$net" localhost/fg-browser "$@"; }
+case "${1:-help}" in
+hosted-smoke) podman run --rm --memory 512m --env-file .credentials/.env.hosted -e ALLOWED_ORIGINS=http://localhost:5173 -v "$PWD/infra/supabase:/setup:ro,z" localhost/fg-api python /setup/smoke.py;;
+activate-db)
+ mkdir -p -m 700 .credentials
+ podman run --rm -it --user 0:0 -v "$PWD/.credentials:/credentials:Z" -v "$PWD/infra/supabase:/setup:ro,z" localhost/fg-api python /setup/activate.py;;
+download) podman run --rm -v "$PWD/data/raw:/raw:z" -v "$PWD/ml/src:/src:z,ro" -w /raw docker.io/library/python:3.12-slim python /src/download.py;;
+ml-image) podman build -t fg-ml -f ml/Containerfile .;;
+preprocess) ml python ml/src/prepare.py;;
+train) ml python -u ml/src/train.py;;
+evaluate) ml python -u ml/src/evaluate.py;;
+export-model)
+ ml sh -c 'cd artifacts/experiments/v1 && sha256sum -c checksums.sha256'
+ test ! -e artifacts/releases/v1 || { echo "Version exists. Use a new version for release."; exit 1; }
+ cp -r artifacts/experiments/v1 artifacts/releases/
+ cp artifacts/releases/v1/{metrics,samples}.json frontend/public/;;
+db)
+ podman network exists "$net" || podman network create "$net"
+ podman volume exists fg-pg || podman volume create fg-pg
+ podman container exists fraudguard-db || podman run -d --name fraudguard-db --network "$net" --memory 512m -e POSTGRES_DB=fg -e POSTGRES_USER=fg -e POSTGRES_PASSWORD=dev-only -v fg-pg:/var/lib/postgresql/data docker.io/library/postgres:17-alpine
+ podman start fraudguard-db
+ for i in {1..30};do if podman exec fraudguard-db pg_isready -h 127.0.0.1 -U fg;then exit;fi;sleep 1;done;exit 1;;
+api-image) podman build -t fg-api -f backend/Dockerfile .;;
+migrate) "${api[@]}" localhost/fg-api alembic -c backend/alembic.ini upgrade head;;
+api) podman run -d --replace --name fraudguard-api --memory 512m --network "$net" --env-file "$envfile" -p 127.0.0.1:8000:8000 localhost/fg-api;;
+web) podman run -d --replace --name fraudguard-web --memory 768m --network "$net" -p 127.0.0.1:5173:5173 -v "$PWD/frontend:/web:z" -v fg-deps:/web/node_modules localhost/fg-browser;;
+check) web npm run build;;
+test-e2e) web node e2e.mjs;;
+demo) web node demo.mjs;;
+access) web node access.mjs;;
+test-api)
+ podman build -t fg-test --target test -f backend/Dockerfile .
+ podman run --rm --network "$net" --env-file .env.example localhost/fg-test pytest -q backend/tests;;
+test-ml) ml pytest -q ml/tests;;
+doctor)
+ command -v podman
+ podman info --format 'Rootless {{.Host.Security.Rootless}}'
+ test -w .
+ df -h .
+ if command -v ss >/dev/null;then ss -lnt '( sport = :5173 or sport = :8000 )';fi
+ test -f "$envfile";;
+web-image)
+ podman build --target browser -t fg-browser -f frontend/Containerfile .
+ podman network exists "$net" || podman network create "$net"
+ web npm ci --no-audit;;
+setup) ./fg doctor; ./fg db; ./fg api-image; ./fg web-image; ./fg ml-image;;
+up) ./fg db; ./fg migrate; ./fg api; ./fg web;;
+down) podman stop --ignore fraudguard-web fraudguard-api fraudguard-db;;
+status) podman ps -a --filter name=fraudguard;;
+logs) for n in api web db;do podman logs --tail 40 "fraudguard-$n";done;;
+notebook) podman run --rm --name fraudguard-notebook --memory 3g -p 127.0.0.1:8888:8888 -v "$PWD/ml:/project/ml:z" -v "$PWD/data:/project/data:ro,z" -v "$PWD/packages:/project/packages:ro,z" -v "$PWD/reports:/project/reports:ro,z" -v "$PWD/artifacts:/project/artifacts:ro,z" localhost/fg-ml jupyter lab --ip=0.0.0.0 --allow-root --no-browser;;
+data-check) ml python -c 'from fraudguard_features import digest;import json;assert digest("data/raw/paysim.csv")==json.load(open("data/manifests/split.json"))["sha256"]';;
+explain) ml python -m pytest ml/tests -k model; test -f reports/figures/explanation.png;;
+test) ./fg test-api; ./fg test-ml; web npm test; ./fg parity;;
+lint|format)
+ flags=(--check)
+ flag=--check
+ if [[ $1 == format ]]; then flags=();flag=--write;fi
+ podman run --rm -v "$PWD/ml:/project/ml:z" -v "$PWD/packages:/project/packages:z" -v "$PWD/backend:/project/backend:z" localhost/fg-ml ruff format "${flags[@]}" backend ml/src ml/tests packages
+ web npx prettier "$flag" src check-report.mjs e2e.mjs access.mjs demo.mjs vite.config.ts
+ web npx tsc --noEmit;;
+build) ./fg api-image; ./fg check; ./fg report;;
+report) web npx vite build --mode report --outDir space; cp infra/huggingface/README.md frontend/space/; web node check-report.mjs;;
+smoke) podman run --rm --network "$net" -v "$PWD/backend/tests:/bench:ro,z" localhost/fg-test python /bench/benchmark.py; podman exec fraudguard-api cat /sys/fs/cgroup/memory.peak;;
+parity) podman run --rm -v "$PWD/backend/tests:/bench:ro,z" -v "$PWD/frontend/public:/public:ro,z" localhost/fg-api python /bench/parity.py;;
+test-web) web npm test;;
+*) echo 'Run ./fg setup then ./fg up. See Makefile for more commands.';exit 2;;
+esac
