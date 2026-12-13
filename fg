@@ -59,8 +59,29 @@ web-image)
  podman network exists "$net" || podman network create "$net"
  web npm ci --no-audit;;
 setup) ./fg doctor; ./fg db; ./fg api-image; ./fg web-image; ./fg ml-image;;
-up) ./fg db; ./fg migrate; ./fg api; ./fg web;;
-down) podman stop --ignore fraudguard-web fraudguard-api fraudguard-db;;
+up)
+ ./fg db
+ ./fg migrate
+ ./fg api
+ ./fg web
+ for i in {1..30}; do
+   if podman exec fraudguard-api python -c 'from urllib.request import urlopen; urlopen("http://127.0.0.1:8000/api/v1/health/ready",timeout=2).close()' 2>/dev/null; then
+     exit 0
+   fi
+   sleep 1
+ done
+ echo 'API readiness timed out. Check ./fg logs.' >&2
+ exit 1;;
+down)
+ # Older Podman runners lack stop --ignore. Preserve failures other than absence.
+ for name in fraudguard-web fraudguard-api fraudguard-db; do
+   if podman container exists "$name"; then
+     podman stop "$name"
+   else
+     status=$?
+     if [[ $status != 1 ]]; then exit "$status"; fi
+   fi
+ done;;
 status) podman ps -a --filter name=fraudguard;;
 logs) for n in api web db;do podman logs --tail 40 "fraudguard-$n";done;;
 notebook) podman run --rm --name fraudguard-notebook --memory 3g -p 127.0.0.1:8888:8888 -v "$PWD/ml:/project/ml:z" -v "$PWD/data:/project/data:ro,z" -v "$PWD/packages:/project/packages:ro,z" -v "$PWD/reports:/project/reports:ro,z" -v "$PWD/artifacts:/project/artifacts:ro,z" localhost/fg-ml jupyter lab --ip=0.0.0.0 --allow-root --no-browser;;
