@@ -47,8 +47,8 @@ Guest data expires after 24 hours. The sample dashboard uses separately scored f
 | 4 API | 13–17 | 0,3 | PostgreSQL, scoring, ownership, expiry and retry behavior tested |
 | 5 Simulator | 13–16 | 0,4 | Browser prediction, local-only balance, themes and explanation available |
 | 6 Overview | 10–13 | 4,5 | Local MVP available with separate guest/sample history |
-| 7 Public MVP | 6–8 | 6 | Supabase schema, grants and runtime smoke test verified. Hosted HTTP parity, origins and cold start checks pending |
-| 8 CSV | 7–10 | 7 hosted | Local 500-row parity and atomicity checked. Hosted resource gate pending |
+| 7 Public MVP | 6–8 | 6 | Supabase and public Render API verified. Frontend, production origins and cold start benchmarks pending |
+| 8 CSV | 7–10 | 7 hosted | Local 500-row parity and atomicity checked. Hosted CSV and export verified. Hosted peak memory pending |
 | 9 Model report | 8–11 | 3,7 | Static report built. Space publication pending |
 | 10 Hardening | 11–14 | 8,9 | Local test suite and accessibility checks. Remote CI, full manual accessibility and hosted rollback remain |
 | 11 Portfolio | 8–10 | 10 | README, ADRs, screenshots and walkthrough. Public links and tagged release pending |

@@ -1,6 +1,6 @@
 # Deployment and recovery
 
-The Supabase schema is provisioned. Restricted runtime login and the local API against the hosted database are verified. Public application hosting and hosted HTTP checks remain pending. Use synthetic inputs only.
+The Supabase schema is provisioned. Restricted runtime login and the local API against the hosted database are verified. The Render API is live. Frontend and report publication remain pending. Use synthetic inputs only.
 
 ## Cost envelope
 
@@ -39,3 +39,9 @@ Use only the restricted URL value in Render's DATABASE_URL secret. The API image
 ### Verification after activation
 
 The restricted account is active. Run `./fg api-image && ./fg hosted-smoke` to recheck the production image against the Singapore database. It runs on container loopback, creates a temporary guest, scores a single transaction and a two-row CSV, checks history and aggregates, deletes its guest and expects 401 on reuse. The test passed on 13 December 2026. It caught an earlier cleanup query that requested an unnecessary update lock. The API now deletes bounded batches in expiry order without granting UPDATE. Local development still uses the isolated PostgreSQL container.
+
+### Render API verification
+
+The [Singapore API](https://fraudguard-api-8060.onrender.com/api/v1/health/ready) was deployed on Render Free from GitHub main revision `5fa0e40`. Automatic deploys are disabled. The browser origin allowlist starts with local development only. Add the verified Vercel production origin and redeploy before linking the public frontend. The runtime database connection lives in Render environment settings. Preserve it when changing individual variables.
+
+A public HTTPS check scored the cash-out example at 79.49 in 223 ms and processed a 500-row transfer batch in 815 ms. These are individual warm measurements. The check verified a second guest could not read the first guest's transaction, rejected an invalid CSV, confirmed the export and aggregate counts and deleted both sessions.

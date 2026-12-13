@@ -4,7 +4,7 @@ Explainable risk scoring for simulated mobile-money transactions. Explore a pred
 
 **FraudGuard uses simulated financial data for educational purposes. Predictions are experimental and must not be used to make real financial decisions.**
 
-[Local app](http://127.0.0.1:5173) · [Local API](http://127.0.0.1:8000/docs) · [Walkthrough](docs/screenshots/walkthrough.webm) · [Model card](artifacts/releases/v1/model_card.md) · [Implementation plan](PLAN.md)
+[Live API docs](https://fraudguard-api-8060.onrender.com/docs) · [Local app](http://127.0.0.1:5173) · [Local API](http://127.0.0.1:8000/docs) · [Walkthrough](docs/screenshots/walkthrough.webm) · [Model card](artifacts/releases/v1/model_card.md) · [Implementation plan](PLAN.md)
 
 ![FraudGuard dashboard showing fictional transactions](docs/screenshots/overview.png)
 
@@ -132,6 +132,6 @@ The latest local Podman run measured 7.34 ms single prediction p95 and 7.40 ms h
 
 ## Publishing and next steps
 
-The [deployment runbook](docs/deployment.md) covers Supabase, Render, Vercel, Hugging Face Static Spaces, free limits and rollback. ./fg build creates frontend/dist and frontend/space. The local production image passed the restricted Supabase smoke test. Public application deployment, remote CI and a release tag remain pending. Validate with timestamped account histories and delayed feedback before considering higher-stakes research.
+The [deployment runbook](docs/deployment.md) covers Supabase, Render, Vercel, Hugging Face Static Spaces, free limits and rollback. ./fg build creates frontend/dist and frontend/space. The Render Free API runs in Singapore against Supabase. A hosted smoke test verified session isolation, CSV rollback, a 500-row export and cleanup. The initial GitHub Actions run passed through the smoke test but failed at teardown. A compatibility fix passed locally. Frontend and report publication, a green CI run and a release tag remain pending. Validate with timestamped account histories and delayed feedback before considering higher-stakes research.
 
 PaySim v2 by Edgar Lopez-Rojas, [Kaggle](https://www.kaggle.com/datasets/ealaxi/paysim1), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Attribution and licensing](LICENSE)
