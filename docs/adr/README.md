@@ -13,6 +13,6 @@ Supersede decisions with new numbered records. Keep previous evidence intact.
 - [ADR-0009 · PostgreSQL persistence](ADR-0009.md) — Accepted
 - [ADR-0010 · Guest sessions](ADR-0010.md) — Accepted locally
 - [ADR-0011 · Synchronous CSV](ADR-0011.md) — Accepted locally
-- [ADR-0012 · Free deployment topology](ADR-0012.md) — Proposed for hosting, local component verified
+- [ADR-0012 · Free deployment topology](ADR-0012.md) — Accepted
 - [ADR-0013 · Adaptive design](ADR-0013.md) — Accepted locally
 - [ADR-0014 · Immutable releases](ADR-0014.md) — Accepted locally

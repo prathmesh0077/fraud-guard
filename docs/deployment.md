@@ -1,6 +1,6 @@
 # Deployment and recovery
 
-The Supabase schema is provisioned. Restricted runtime login and the local API against the hosted database are verified. The Render API is live. Frontend and report publication remain pending. Use synthetic inputs only.
+The Supabase schema is provisioned. Restricted runtime login and the local API against the hosted database are verified. The Render API is live. The [static report](https://huggingface.co/spaces/prathmesh0077/fraudguard) is live. The [Vercel frontend](https://fraudguard-cyan.vercel.app) is live on Hobby. Use synthetic inputs only.
 
 ## Cost envelope
 
@@ -42,6 +42,14 @@ The restricted account is active. Run `./fg api-image && ./fg hosted-smoke` to r
 
 ### Render API verification
 
-The [Singapore API](https://fraudguard-api-8060.onrender.com/api/v1/health/ready) was deployed on Render Free from GitHub main revision `5fa0e40`. Automatic deploys are disabled. The browser origin allowlist starts with local development only. Add the verified Vercel production origin and redeploy before linking the public frontend. The runtime database connection lives in Render environment settings. Preserve it when changing individual variables.
+The [Singapore API](https://fraudguard-api-8060.onrender.com/api/v1/health/ready) was deployed on Render Free from GitHub main revision `5fa0e40`. Automatic deploys are disabled. The production origin allowlist contains only https://fraudguard-cyan.vercel.app. The runtime database connection lives in Render environment settings. Preserve it when changing individual variables.
 
 A public HTTPS check scored the cash-out example at 79.49 in 223 ms and processed a 500-row transfer batch in 815 ms. These are individual warm measurements. The check verified a second guest could not read the first guest's transaction, rejected an invalid CSV, confirmed the export and aggregate counts and deleted both sessions.
+
+### Frontend and report
+
+The initial deployment used Vercel CLI to publish only the Vite output and vercel.json as a static site to project fraudguard. There is no automatic Git deployment configured. Build with VITE_API_BASE_URL=https://fraudguard-api-8060.onrender.com/api/v1 inside the Node container. The local development build defaults to a relative proxy. Verify the hostname in compiled assets before publishing. Keep the stable production alias when redeploying.
+
+Run `VITE_APP_URL=https://fraudguard-cyan.vercel.app ./fg report` to build the independent Space. Publish index.html, README.md, metrics.json and assets from frontend/space to the public static Space prathmesh0077/fraudguard. The report requires no API or database credentials.
+
+The public browser check verified overview samples, a direct /model route, the 79.49 simulator result and SHAP details, CSV upload and download, three history records and successful guest deletion. The Render preflight allowed the exact Vercel alias. The separate public Space passed threshold slider and reset checks.
