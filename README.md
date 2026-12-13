@@ -132,6 +132,6 @@ The latest local Podman run measured 7.34 ms single prediction p95 and 7.40 ms h
 
 ## Publishing and next steps
 
-The [deployment runbook](docs/deployment.md) covers Supabase, Render, Vercel, Hugging Face Static Spaces, free limits and rollback. ./fg build creates frontend/dist and frontend/space. The Render Free API runs in Singapore against Supabase. A hosted smoke test verified session isolation, CSV rollback, a 500-row export and cleanup. The initial GitHub Actions run passed through the smoke test but failed at teardown. A compatibility fix passed locally. A green CI run and a release tag remain pending. Validate with timestamped account histories and delayed feedback before considering higher-stakes research.
+The [deployment runbook](docs/deployment.md) covers Supabase, Render, Vercel, Hugging Face Static Spaces, free limits and rollback. ./fg build creates frontend/dist and frontend/space. The Render Free API runs in Singapore against Supabase. A hosted smoke test verified session isolation, CSV rollback, a 500-row export and cleanup. CI runs on a disposable GitHub-hosted VM. For local development, use ./fg down to stop containers and preserve database state. Validate with timestamped account histories and delayed feedback before considering higher-stakes research.
 
 PaySim v2 by Edgar Lopez-Rojas, [Kaggle](https://www.kaggle.com/datasets/ealaxi/paysim1), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Attribution and licensing](LICENSE)

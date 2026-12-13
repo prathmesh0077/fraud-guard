@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: sudo apt-get update && sudo apt-get install -y podman
       - run: ./fg setup
       - run: ./fg up
@@ -17,5 +17,6 @@ jobs:
       - run: ./fg test-e2e
       - run: ./fg access
       - run: ./fg smoke
-      - if: always()
-        run: ./fg down
+      # Each ubuntu-latest job gets a disposable GitHub-hosted VM. Its
+      # containers and named volumes are discarded with the VM, even on failure.
+      # Restore explicit cleanup before moving to a persistent runner.
